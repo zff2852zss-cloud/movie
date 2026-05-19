@@ -3,7 +3,7 @@ import { movieDetail } from "@/lib/seatSelection.mjs";
 export default function MovieSummary({ selectedScreening, availableSeats }) {
   return (
     <div className="grid gap-5 border-b border-white/10 p-5 md:grid-cols-[170px_minmax(0,1fr)] md:p-6">
-      <div className="aspect-[3/4] rounded-2xl border border-rose-200/20 bg-[linear-gradient(145deg,#3b1217,#1f2937_48%,#e8b4b8)] p-4 shadow-[0_24px_60px_-34px_rgba(244,114,182,0.45)]">
+      <div className="aspect-[3/4] rounded-2xl border border-white/10 bg-zinc-950/40 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <div className="flex h-full flex-col justify-between">
           <span className="w-fit rounded-full border border-white/20 px-2 py-1 text-[10px] font-semibold tracking-[0.18em] text-rose-100">
             {movieDetail.ageRating}

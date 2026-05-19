@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { formatPrice } from "../seats/formatters";
 
 export default function PaymentPanel({
@@ -51,6 +52,13 @@ export default function PaymentPanel({
       >
         確認
       </button>
+
+      <Link
+        href="/seats"
+        className="mt-3 block w-full rounded-2xl border border-white/10 px-5 py-4 text-center text-sm font-semibold text-zinc-300 transition duration-200 hover:-translate-y-[1px] hover:bg-white/10 hover:text-zinc-50 active:translate-y-[1px]"
+      >
+        座席選択へ戻る
+      </Link>
     </aside>
   );
 }

@@ -41,7 +41,7 @@ function Poster({ title }) {
   return (
     <div
       aria-label="ポスター画像"
-      className="aspect-[3/4] rounded-2xl border border-rose-200/20 bg-[linear-gradient(145deg,#3b1217,#1f2937_48%,#e8b4b8)] p-4 shadow-[0_24px_60px_-34px_rgba(244,114,182,0.45)]"
+      className="aspect-[3/4] rounded-2xl border border-white/10 bg-zinc-950/40 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
     >
       <div className="flex h-full flex-col justify-end">
         <p className="text-[11px] font-semibold tracking-[0.18em] text-rose-100/80">

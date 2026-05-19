@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import {
   countAvailableSeats,
+  createInitialSeatSelection,
   createSeatMap,
   findScreening,
   movieDetail,
@@ -15,11 +16,22 @@ import MovieSummary from "./MovieSummary";
 import OrderPanel from "./OrderPanel";
 import SeatMap from "./SeatMap";
 
+const draftStorageKey = "movieReservationDraft";
+
 export default function SeatSelectionClient() {
   const router = useRouter();
-  const [screeningId, setScreeningId] = useState(screenings[0].id);
-  const [selectedSeatIds, setSelectedSeatIds] = useState([]);
+  const rawDraft = useSessionStorageValue(draftStorageKey);
+  const draft = useMemo(() => parseJson(rawDraft), [rawDraft]);
+  const restoredSelection = useMemo(
+    () => createInitialSeatSelection(draft),
+    [draft],
+  );
+  const [selectionOverride, setSelectionOverride] = useState(null);
   const [error, setError] = useState("");
+  const screeningId =
+    selectionOverride?.screeningId ?? restoredSelection.screeningId;
+  const selectedSeatIds =
+    selectionOverride?.selectedSeatIds ?? restoredSelection.selectedSeatIds;
 
   const seatRows = useMemo(() => createSeatMap(screeningId), [screeningId]);
   const selectedScreening = findScreening(screeningId) ?? screenings[0];
@@ -29,14 +41,19 @@ export default function SeatSelectionClient() {
   );
 
   function handleScreeningChange(nextScreeningId) {
-    setScreeningId(nextScreeningId);
-    setSelectedSeatIds([]);
+    setSelectionOverride({
+      screeningId: nextScreeningId,
+      selectedSeatIds: [],
+    });
     setError("");
   }
 
   function handleSeatClick(seat) {
     const nextSeatIds = toggleSeatSelection(selectedSeatIds, seat);
-    setSelectedSeatIds(nextSeatIds);
+    setSelectionOverride({
+      screeningId,
+      selectedSeatIds: nextSeatIds,
+    });
     if (nextSeatIds.length > 0) {
       setError("");
     }
@@ -91,4 +108,24 @@ export default function SeatSelectionClient() {
       </div>
     </main>
   );
+}
+
+function useSessionStorageValue(key) {
+  return useSyncExternalStore(
+    () => () => {},
+    () => window.sessionStorage.getItem(key),
+    () => null,
+  );
+}
+
+function parseJson(value) {
+  if (!value) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
 }
